@@ -1,16 +1,16 @@
 import { HelmetProvider, Helmet } from "react-helmet-async";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-const PageMeta = ({
+export const PageMeta = ({
   title,
-  description,
+  description = '',
 }: {
   title: string;
-  description: string;
+  description?: string;
 }) => (
   <Helmet>
     <title>{title}</title>
-    <meta name="description" content={description} />
+    {description && <meta name="description" content={description} />}
   </Helmet>
 );
 
